@@ -1,0 +1,14 @@
+pandas
+numpy
+pyarrow
+geopandas
+scikit-learn
+xgboost
+tensorflow
+joblib
+streamlit>=1.46
+folium
+streamlit-folium
+holidays
+matplotlib
+requests
