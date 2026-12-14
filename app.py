@@ -7,7 +7,7 @@ Usage:
     streamlit run app.py
 
 Reads data/processed/ (from data_preprocessing.py) and results/ (from train.py).
-The admin password is "123456789" unless the DARB_ADMIN_PASSWORD environment variable is set.
+The admin password is read from the DARB_ADMIN_PASSWORD environment variable. If it is not set, admin sign-in is turned off.
 """
 import base64
 import json
@@ -30,7 +30,7 @@ HORIZONS = {"Now": 0, "+15 min": 15, "+30 min": 30, "+60 min": 60}
 COLOURS = {"Green": "#2ea043", "Yellow": "#e6aa14", "Red": "#d73027", "Blue": "#2f6fdf"}
 NAMES = {"naive": "Naive", "historical_average": "Historical average", "linear_regression": "Linear Regression",
          "xgboost": "XGBoost", "lstm": "LSTM", "gru": "GRU"}
-ADMIN_PASSWORD = os.environ.get("DARB_ADMIN_PASSWORD", "123456789")
+ADMIN_PASSWORD = os.environ.get("DARB_ADMIN_PASSWORD", "")
 DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun/holiday"]
 NIGHT = [22, 23, 0, 1, 2, 3, 4, 5]          # few cars at night, so the sensor speeds are not reliable
 SENSOR_RADIUS_M = 150                        # a route part "passes a sensor" if a sensor is this close
@@ -249,7 +249,7 @@ with st.sidebar:
             with st.form("login", border=False):
                 pw = st.text_input("Password", type="password")
                 if st.form_submit_button("Sign in", width="stretch"):
-                    if pw == ADMIN_PASSWORD:
+                    if ADMIN_PASSWORD and pw == ADMIN_PASSWORD:
                         st.session_state.admin = True
                         st.rerun()
                     else:
